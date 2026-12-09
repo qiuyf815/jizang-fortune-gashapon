@@ -1,1 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地藏禪寺｜線上祈福扭蛋機</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:"Microsoft JhengHei",sans-serif;
+ color:#ffe9b0;
+ text-align:center;
+ background:radial-gradient(ellipse at top,#8e3020,#350609 75%);
+ min-height:100vh;
+}
+header{padding:28px 12px 8px}
+h1{color:#ffdf8a;font-size:29px;margin:8px}
+.subtitle{color:#f4d9a0;font-size:14px}
+.machine{width:min(340px,90vw);margin:22px auto}
+.globe{
+ height:270px;
+ border:9px solid #d99b35;
+ border-radius:48% 48% 40% 40%;
+ background:radial-gradient(ellipse at 30% 20%,#ffffffaa,#ffffff18 35%,#a9d8d333 70%);
+ box-shadow:inset 0 0 25px #fff8,0 0 25px #f7bd4b88;
+ position:relative;
+ overflow:hidden;
+}
+.capsules{
+ position:absolute;
+ inset:25px 12px 12px;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ align-content:center;
+ gap:7px;
+ transition:transform .3s;
+}
+.capsule{
+ width:53px;height:53px;border-radius:50%;
+ background:linear-gradient(135deg,#fff5b9,#e9a52b 35%,#a52b19 50%,#f7cf67);
+ border:2px solid #ffe9a3;
+ box-shadow:0 3px 7px #27060088;
+}
+.capsule:nth-child(3n){
+ background:linear-gradient(135deg,#fff3b0,#e7a92c 48%,#a45c0a)
+}
+.capsule:nth-child(3n+1){
+ background:linear-gradient(135deg,#fff,#e9b8a0 45%,#a72528)
+}
+.top{
+ height:43px;
+ background:linear-gradient(#ffdf78,#9d4313,#e6a735);
+ border:4px solid #f8d477;
+ border-radius:18px 18px 5px 5px;
+ margin:0 15px;
+}
+.base{
+ height:190px;
+ margin-top:-3px;
+ background:linear-gradient(90deg,#741018,#d13a20 30%,#8e1119 75%,#4a080d);
+ border:7px solid #d99c3c;
+ border-radius:10px 10px 30px 30px;
+ box-shadow:inset 0 0 20px #ffcf6b55,0 12px 20px #19000088;
+}
+.logo{font-size:22px;color:#ffdf83;padding:14px 0 4px}
+.knob{
+ width:76px;height:76px;border-radius:50%;
+ margin:8px auto;
+ border:8px solid #ffdb70;
+ background:linear-gradient(135deg,#ffe9a1,#a75b14,#f5c34d);
+ box-shadow:0 0 12px #ffd76c;
+ display:grid;
+ place-items:center;
+ color:#6d180d;
+ font-size:35px;
+}
+.slot{
+ width:105px;height:43px;
+ background:#260607;
+ border:5px solid #d69a39;
+ border-radius:8px;
+ margin:7px auto;
+}
+</style>
+</head>
+<body>
 
+<header>
+  <h1>地藏禪寺</h1>
+  <div class="subtitle">虔心祈福・廣結善緣</div>
+  <h2>線上祈福扭蛋機</h2>
+  <div class="subtitle">誠心祈願，抽取今日祝福</div>
+</header>
+
+<div class="machine">
+  <div class="top"></div>
+  <div class="globe" id="globe">
+    <div class="capsules" id="capsules">
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="logo">地藏禪寺・祈福扭蛋</div>
+    <div class="knob">卍</div>
+    <div class="slot"></div>
+  </div>
+</div>
+
+<div id="message">請誠心祈願，按下按鈕抽取祝福</div>
+
+<button id="drawButton" onclick="drawFortune()">
+  開始祈福抽籤
+</button>
+
+<div id="result" class="result" style="display:none">
+  <div class="result-title">恭喜抽得祈福籤</div>
+  <div id="fortuneNumber"></div>
+  <h2 id="fortuneTitle"></h2>
+  <p id="fortuneText"></p>
+  <p id="fortuneMeaning"></p>
+  <button onclick="drawFortune()">再抽一次</button>
+</div>
+
+<style>
+#message{margin:18px 12px;color:#ffdf8a;font-size:16px}
+button{
+ background:linear-gradient(#ffe7a0,#d99a32);
+ color:#65120e;
+ border:2px solid #fff0b8;
+ border-radius:30px;
+ padding:14px 30px;
+ font-size:18px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 4px 12px #17000088;
+}
+button:disabled{opacity:.6}
+.result{
+ width:min(90%,380px);
+ margin:25px auto 40px;
+ padding:24px 20px;
+ border:3px solid #e6bb62;
+ border-radius:18px;
+ background:linear-gradient(#fff5d9,#f1d5a0);
+ color:#6b2414;
+ box-shadow:0 5px 20px #16000088;
+}
+.result-title{font-size:22px;color:#9b321d;font-weight:bold}
+#fortuneNumber{margin-top:12px;color:#9b6a20}
+#fortuneTitle{color:#8d2418}
+#fortuneText{font-size:19px;line-height:1.9;white-space:pre-line}
+#fortuneMeaning{line-height:1.8}
+.shaking{animation:shake .18s infinite}
+@keyframes shake{
+ 0%{transform:rotate(0)}
+ 25%{transform:rotate(3deg)}
+ 50%{transform:rotate(0)}
+ 75%{transform:rotate(-3deg)}
+ 100%{transform:rotate(0)}
+}
+</style>
+<script>
+const testPoems = [
+ {
+  title:"第一籤｜上上籤",
+  poem:"心誠自有佛光照\n善念常存福自來",
+  meaning:"保持善念，虔誠精進，所求之事逐漸順遂。"
+ },
+ {
+  title:"第二籤｜上籤",
+  poem:"雲開月出見光明\n一步一行福慧增",
+  meaning:"目前雖有等待，但只要穩定前進，終能迎來好消息。"
+ },
+ {
+  title:"第三籤｜中上籤",
+  poem:"廣種福田勤修善\n因緣成熟喜自生",
+  meaning:"持續行善累積福德，適合耐心等待因緣成熟。"
+ },
+ {
+  title:"第四籤｜中籤",
+  poem:"心平氣和莫急求\n守得雲開見月明",
+  meaning:"凡事不宜急躁，先安定身心，再逐步處理。"
+ },
+ {
+  title:"第五籤｜上上籤",
+  poem:"慈悲喜捨廣結緣\n福慧雙修善果圓",
+  meaning:"以慈悲心待人，廣結善緣，將有良好收穫。"
+ },
+ {
+  title:"第六籤｜中上籤",
+  poem:"前路雖遠莫畏難\n一念堅定步步安",
+  meaning:"遇到困難不必灰心，堅定信念，一步一步完成。"
+ },
+ {
+  title:"第七籤｜上籤",
+  poem:"善因善果自然成\n真心祈願得安寧",
+  meaning:"以真誠心面對生活，保持正念，心中自然安穩。"
+ },
+ {
+  title:"第八籤｜中籤",
+  poem:"放下煩憂心自在\n惜福知足好運來",
+  meaning:"放下過多憂慮，珍惜眼前因緣，生活會更加自在。"
+ },
+ {
+  title:"第九籤｜上上籤",
+  poem:"佛光普照吉祥至\n福德綿長護此身",
+  meaning:"以恭敬心修持善法，願一切平安吉祥。"
+ },
+ {
+  title:"第十籤｜上籤",
+  poem:"今日勤修一分善\n來日福慧增一分",
+  meaning:"每天累積一點善念與善行，長久必有美好成果。"
+ }
+];
+
+let isDrawing = false;
+let lastIndex = -1;
+
+function drawFortune(){
+ if(isDrawing) return;
+
+ isDrawing = true;
+
+ const button = document.getElementById("drawButton");
+ const globe = document.getElementById("globe");
+ const capsules = document.getElementById("capsules");
+ const message = document.getElementById("message");
+ const result = document.getElementById("result");
+
+ button.disabled = true;
+ result.style.display = "none";
+ message.textContent = "扭蛋機正在轉動，請稍候……";
+
+ globe.classList.add("shaking");
+ capsules.style.transform = "rotate(12deg) scale(1.08)";
+
+ setTimeout(function(){
+  globe.classList.remove("shaking");
+  capsules.style.transform = "translateY(90px) scale(.8)";
+  message.textContent = "祈福扭蛋已經掉落，正在開啟祝福……";
+ },1800);
+
+ setTimeout(function(){
+  let index;
+  do{
+   index = Math.floor(Math.random() * testPoems.length);
+  }while(index === lastIndex && testPoems.length > 1);
+
+  lastIndex = index;
+  const poem = testPoems[index];
+
+  document.getElementById("fortuneNumber").textContent =
+   "祈福籤號："+String(index+1).padStart(2,"0");
+
+  document.getElementById("fortuneTitle").textContent = poem.title;
+  document.getElementById("fortuneText").textContent = poem.poem;
+  document.getElementById("fortuneMeaning").textContent = poem.meaning;
+
+  result.style.display = "block";
+  message.textContent = "願您福慧增長，平安吉祥！";
+
+  capsules.style.transform = "translateY(0) scale(1)";
+  button.disabled = false;
+  isDrawing = false;
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+ },3000);
+}
+</script>
+
+</body>
+</html>
