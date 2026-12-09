@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4b090d">
-<title>地藏禪寺｜線上祈福扭蛋機</title>
+<title>恭祝大行普賢菩薩聖誕｜線上抽籤活動</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
 <style>
@@ -17,22 +17,43 @@ body{
  overflow-x:hidden
 }
 header{padding:25px 12px 8px}
-h1{font-size:29px;color:#ffdf8a;margin:8px}
-h2{color:#ffdf8a}
-.subtitle{font-size:14px;color:#f4d9a0}
+h1{font-size:27px;line-height:1.5;color:#ffdf8a;margin:8px}
+h2{font-size:21px;color:#ffdf8a;margin:12px 0}
+.subtitle{font-size:14px;color:#f4d9a0;line-height:1.8}
 .panel{
- width:min(390px,92%);margin:18px auto;padding:20px 17px;
+ width:min(430px,92%);margin:18px auto;padding:20px 17px;
  border:1px solid #dba84c;border-radius:14px;
  background:#4c0c10dd;box-shadow:0 5px 20px #17000088;
  text-align:left
 }
-.panel h3{text-align:center;color:#ffdf8a;margin:0 0 16px}
+.panel h3{text-align:center;color:#ffdf8a;margin:0 0 16px;font-size:19px}
 label{display:block;margin:13px 0 6px;color:#ffe5ae;font-size:15px}
-input,select{
+input,select,textarea{
  width:100%;padding:12px;border:1px solid #d9aa5c;
- border-radius:8px;background:#fff5df;color:#5c1b12;font-size:16px
+ border-radius:8px;background:#fff5df;color:#5c1b12;font-size:16px;
+ font-family:inherit
 }
-.hint{color:#e9c88f;font-size:13px;line-height:1.7;margin-top:12px}
+textarea{resize:vertical;min-height:78px;line-height:1.6}
+.hint{color:#e9c88f;font-size:13px;line-height:1.8;margin-top:12px}
+.section-title{
+ color:#ffdf8a;font-size:17px;font-weight:bold;
+ border-bottom:1px solid #b77b37;padding-bottom:9px;margin:22px 0 12px
+}
+.practice-option{
+ display:flex;align-items:flex-start;gap:10px;
+ padding:12px 10px;margin:8px 0;border:1px solid #a96e39;
+ border-radius:8px;background:#6b1c19
+}
+.practice-option input{
+ width:20px;height:20px;flex:none;margin:1px 0 0;
+ accent-color:#e8bd58
+}
+.practice-option label{margin:0;line-height:1.6;cursor:pointer}
+.counter{text-align:right;color:#e9c88f;font-size:12px;margin-top:4px}
+.steps{
+ color:#ffe8b0;font-size:14px;line-height:2;
+ padding-left:22px;margin:8px 0
+}
 .machine{width:min(340px,90vw);margin:22px auto 5px}
 .machine-top{
  height:42px;margin:0 15px;border:4px solid #f8d477;
@@ -63,7 +84,7 @@ input,select{
  background:linear-gradient(90deg,#741018,#d13a20 30%,#8e1119 75%,#4a080d);
  box-shadow:inset 0 0 20px #ffcf6b55,0 12px 20px #19000088
 }
-.logo{font-size:21px;color:#ffdf83;padding:13px 0 4px}
+.logo{font-size:20px;color:#ffdf83;padding:13px 0 4px}
 .knob{
  width:65px;height:65px;border-radius:50%;margin:7px auto;
  border:7px solid #ffdb70;
@@ -136,22 +157,26 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #result.show{display:block}
 .status{color:#ffdf8a;font-size:14px;line-height:1.8;margin:12px auto;width:min(390px,92%)}
 .hidden{display:none!important}
+.thanks{
+ width:min(390px,92%);margin:18px auto;padding:17px;
+ border:1px solid #dba84c;border-radius:12px;
+ color:#ffdfaa;background:#4c0c10dd;line-height:1.9
+}
 </style>
 </head>
 
 <body>
 <header>
- <h1>地藏禪寺</h1>
- <div class="subtitle">虔心祈福・廣結善緣</div>
- <h2>線上祈福扭蛋機</h2>
- <div class="subtitle">誠心祈願，抽取今日祝福</div>
+ <h1>恭祝大行普賢菩薩聖誕</h1>
+ <h2>線上抽籤活動</h2>
+ <div class="subtitle">虔心請示・慈悲賜籤・廣結善緣</div>
 </header>
 
 <div class="panel" id="profilePanel">
  <h3>祈福者資料</h3>
 
  <label for="personName">抽籤者姓名</label>
- <input id="personName" type="text" maxlength="30" placeholder="請輸入姓名">
+ <input id="personName" type="text" maxlength="40" placeholder="請輸入姓名">
 
  <label for="region">地區</label>
  <select id="region" onchange="changeRegion()">
@@ -188,8 +213,43 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <option value="11">11 月</option><option value="12">12 月</option>
  </select>
 
+ <div class="section-title">線上抽籤所需準備功課</div>
+ <div class="hint">以下三種功課至少選擇一種，可複選：</div>
+
+ <div class="practice-option">
+  <input type="checkbox" id="practice1" value="地藏菩薩聖號1080遍">
+  <label for="practice1">1、地藏菩薩聖號 1080 遍</label>
+ </div>
+ <div class="practice-option">
+  <input type="checkbox" id="practice2" value="地藏經一部">
+  <label for="practice2">2、地藏經一部</label>
+ </div>
+ <div class="practice-option">
+  <input type="checkbox" id="practice3" value="大悲咒7遍">
+  <label for="practice3">3、大悲咒 7 遍</label>
+ </div>
+
+ <div class="section-title">祈求加持事項</div>
+ <label for="dedication">所做功課請自行迴向給想祈求加持的事項（選填）</label>
+ <textarea id="dedication" maxlength="50" placeholder="請輸入祈求加持事項，最多 50 字" oninput="updateCounter('dedication','dedicationCount')"></textarea>
+ <div class="counter" id="dedicationCount">0 / 50 字</div>
+
+ <div class="section-title">請示普賢菩薩的疑問</div>
+ <label for="question">請在心中虔誠請示，也可將疑問寫下（選填）</label>
+ <textarea id="question" maxlength="50" placeholder="請輸入想請示的疑問，最多 50 字" oninput="updateCounter('question','questionCount')"></textarea>
+ <div class="counter" id="questionCount">0 / 50 字</div>
+
+ <div class="section-title">抽籤前請依序完成</div>
+ <ol class="steps">
+  <li>完成以上至少一項準備功課。</li>
+  <li>將所做功課自行迴向給想祈求加持的事項。</li>
+  <li>心中虔誠向普賢菩薩請示疑問。</li>
+  <li>禮佛十二拜。</li>
+  <li>點擊下方按鈕，虔誠抽籤。</li>
+  <li>抽籤完成後，合十感恩普賢菩薩慈悲賜籤解惑。</li>
+ </ol>
+
  <div class="hint">
-  資料僅供本次祈福抽籤紀錄使用。<br>
   每位 LINE 使用者，每場祈福活動最多可抽籤兩次。
  </div>
 </div>
@@ -209,7 +269,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div class="glow" id="glow"></div>
  </div>
  <div class="base">
-  <div class="logo">地藏禪寺・祈福扭蛋</div>
+  <div class="logo">普賢菩薩聖誕・慈悲賜籤</div>
   <div class="knob">卍</div>
   <div class="exit"></div>
  </div>
@@ -219,7 +279,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  <div class="rolling-capsule" id="rollingCapsule"></div>
 </div>
 
-<div id="message">請誠心祈願，按下按鈕抽取祝福</div>
+<div id="message">請先完成準備功課，虔誠祈願後再抽籤</div>
 <button id="drawButton" onclick="drawFortune()" disabled>正在連接系統……</button>
 
 <div id="result">
@@ -232,6 +292,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="image-hint">點擊圖片可開啟原圖放大觀看</div>
    </div>
   </div>
+ </div>
+
+ <div class="thanks">
+  <strong>感恩普賢菩薩慈悲賜籤解惑</strong><br>
+  抽籤完成後，請合十虔誠感恩普賢菩薩。<br>
+  願所求善願皆得增長，福慧圓滿。
  </div>
 
  <div class="share-buttons">
@@ -271,6 +337,19 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 function changeRegion(){
  const region = document.getElementById("region").value;
  document.getElementById("taiwanCityBox").classList.toggle("hidden",region !== "台灣");
+}
+
+function updateCounter(fieldId,counterId){
+ const value = document.getElementById(fieldId).value;
+ const count = Array.from(value).length;
+ document.getElementById(counterId).textContent = count + " / 50 字";
+}
+
+function getSelectedPractices(){
+ return ["practice1","practice2","practice3"]
+  .map(id => document.getElementById(id))
+  .filter(input => input.checked)
+  .map(input => input.value);
 }
 
 function apiRequest(params){
@@ -344,8 +423,8 @@ async function initialize(){
    document.getElementById("message").textContent = "感謝您的參與，期待下次祈福活動再相見。";
   }else{
    button.disabled = false;
-   button.textContent = "開始祈福抽籤";
-   document.getElementById("message").textContent = "請誠心祈願，按下按鈕抽取祝福";
+   button.textContent = "完成準備，開始抽籤";
+   document.getElementById("message").textContent = "請完成準備功課，虔誠祈願後再抽籤";
   }
  }catch(error){
   status.textContent = "系統連線尚未完成：" + error.message;
@@ -357,7 +436,7 @@ async function initialize(){
 function updateStatus(data){
  remainingDraws = Number(data.remaining);
  document.getElementById("statusText").textContent =
-  (data.eventName || "祈福活動") +
+  (data.eventName || "普賢菩薩聖誕線上抽籤活動") +
   "｜已抽 " + Number(data.used) + " 次｜剩餘 " + remainingDraws + " 次";
 }
 
@@ -368,12 +447,18 @@ async function drawFortune(){
  const region = document.getElementById("region").value;
  const city = document.getElementById("taiwanCity").value;
  const birthMonth = document.getElementById("birthMonth").value;
+ const practices = getSelectedPractices();
+ const dedication = document.getElementById("dedication").value.trim();
+ const question = document.getElementById("question").value.trim();
 
  if(!idToken){alert("LINE 尚未完成連線，請重新整理頁面。");return;}
  if(!name){alert("請輸入抽籤者姓名。");return;}
  if(!region){alert("請選擇地區。");return;}
  if(region === "台灣" && !city){alert("請選擇台灣縣市。");return;}
  if(!birthMonth){alert("請選擇出生月份。");return;}
+ if(practices.length < 1){alert("請至少選擇一項準備功課。");return;}
+ if(Array.from(dedication).length > 50){alert("祈求加持事項最多 50 字。");return;}
+ if(Array.from(question).length > 50){alert("請示普賢菩薩的疑問最多 50 字。");return;}
  if(remainingDraws <= 0){alert("本次祈福活動的抽籤次數已用完。");return;}
 
  isDrawing = true;
@@ -407,7 +492,7 @@ async function drawFortune(){
 
  try{
   await wait(1800);
-  message.textContent = "正在為您抽取祈福籤詩……";
+  message.textContent = "正在為您抽取普賢菩薩慈悲籤詩……";
 
   const data = await apiRequest({
    action:"draw",
@@ -416,7 +501,10 @@ async function drawFortune(){
    name:name,
    region:region,
    detail:region === "台灣" ? city : region,
-   birthMonth:birthMonth
+   birthMonth:birthMonth,
+   practices:JSON.stringify(practices),
+   dedication:dedication,
+   question:question
   });
 
   if(!data.ok)throw new Error(data.message || "抽籤失敗");
@@ -454,7 +542,7 @@ async function drawFortune(){
 
   await wait(1700);
   result.classList.add("show");
-  message.textContent = "願您福慧增長，平安吉祥！";
+  message.textContent = "願普賢菩薩慈悲加持，福慧增長、平安吉祥！";
   glow.classList.remove("show");
 
   if(remainingDraws > 0){
@@ -490,7 +578,6 @@ async function drawFortune(){
  }
 }
 
-/* 分享到 LINE：分享原始籤詩圖片及祈福文字 */
 async function shareToLine(){
  if(!currentImageUrl){
   alert("目前沒有可分享的籤詩圖片。");
@@ -514,7 +601,7 @@ async function shareToLine(){
   const messages = [
    {
     type:"text",
-    text:"我在地藏禪寺線上祈福扭蛋機抽到了祝福籤詩！\n願您福慧增長、平安吉祥！\n\n地藏禪寺｜線上祈福扭蛋機\nhttps://qiuyf815.github.io/jizang-fortune-gashapon/"
+    text:"我參加了地藏禪寺「恭祝大行普賢菩薩聖誕線上抽籤活動」，抽到了祝福籤詩！\n願您福慧增長、平安吉祥！\n\n地藏禪寺｜線上祈福扭蛋機\nhttps://qiuyf815.github.io/jizang-fortune-gashapon/"
    },
    {
     type:"image",
