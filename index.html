@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -6,107 +7,203 @@
 <meta name="theme-color" content="#4b090d">
 <title>地藏禪寺｜線上祈福扭蛋機</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;text-align:center;color:#ffe8b0;font-family:"Microsoft JhengHei",sans-serif;background:radial-gradient(ellipse at top,#8e3020,#350609 78%);overflow-x:hidden}
+body{
+ margin:0;min-height:100vh;text-align:center;color:#ffe8b0;
+ font-family:"Microsoft JhengHei",sans-serif;
+ background:radial-gradient(ellipse at top,#8e3020,#350609 78%);
+ overflow-x:hidden
+}
 header{padding:25px 12px 8px}
 h1{font-size:29px;color:#ffdf8a;margin:8px}
 h2{color:#ffdf8a}
 .subtitle{font-size:14px;color:#f4d9a0}
-.panel{width:min(390px,92%);margin:18px auto;padding:20px 17px;border:1px solid #dba84c;border-radius:14px;background:#4c0c10dd;box-shadow:0 5px 20px #17000088;text-align:left}
+.panel{
+ width:min(390px,92%);margin:18px auto;padding:20px 17px;
+ border:1px solid #dba84c;border-radius:14px;
+ background:#4c0c10dd;box-shadow:0 5px 20px #17000088;
+ text-align:left
+}
 .panel h3{text-align:center;color:#ffdf8a;margin:0 0 16px}
 label{display:block;margin:13px 0 6px;color:#ffe5ae;font-size:15px}
-input,select{width:100%;padding:12px;border:1px solid #d9aa5c;border-radius:8px;background:#fff5df;color:#5c1b12;font-size:16px}
+input,select{
+ width:100%;padding:12px;border:1px solid #d9aa5c;
+ border-radius:8px;background:#fff5df;color:#5c1b12;font-size:16px
+}
 .hint{color:#e9c88f;font-size:13px;line-height:1.7;margin-top:12px}
 .machine{width:min(340px,90vw);margin:22px auto 5px}
-.machine-top{height:42px;margin:0 15px;border:4px solid #f8d477;border-radius:18px 18px 5px 5px;background:linear-gradient(#ffdf78,#9d4313,#e6a735)}
-.globe{height:265px;position:relative;overflow:hidden;border:9px solid #d99b35;border-radius:48% 48% 40% 40%;background:radial-gradient(ellipse at 30% 20%,#ffffffaa,#ffffff18 35%,#a9d8d333 70%);box-shadow:inset 0 0 25px #fff8,0 0 25px #f7bd4b88}
-.capsules{position:absolute;inset:22px 12px 12px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:7px;transition:transform .5s}
-.capsule{width:49px;height:49px;flex:none;border-radius:50%;border:2px solid #ffe9a3;background:linear-gradient(135deg,#fff5b9,#e9a52b 35%,#a52b19 55%,#f7cf67);box-shadow:0 3px 7px #27060088}
+.machine-top{
+ height:42px;margin:0 15px;border:4px solid #f8d477;
+ border-radius:18px 18px 5px 5px;
+ background:linear-gradient(#ffdf78,#9d4313,#e6a735)
+}
+.globe{
+ height:265px;position:relative;overflow:hidden;
+ border:9px solid #d99b35;border-radius:48% 48% 40% 40%;
+ background:radial-gradient(ellipse at 30% 20%,#ffffffaa,#ffffff18 35%,#a9d8d333 70%);
+ box-shadow:inset 0 0 25px #fff8,0 0 25px #f7bd4b88
+}
+.capsules{
+ position:absolute;inset:22px 12px 12px;display:flex;flex-wrap:wrap;
+ justify-content:center;align-content:center;gap:7px;transition:transform .5s
+}
+.capsule{
+ width:49px;height:49px;flex:none;border-radius:50%;
+ border:2px solid #ffe9a3;
+ background:linear-gradient(135deg,#fff5b9,#e9a52b 35%,#a52b19 55%,#f7cf67);
+ box-shadow:0 3px 7px #27060088
+}
 .capsule:nth-child(3n){background:linear-gradient(135deg,#fff3b0,#e7a92c 48%,#a45c0a)}
 .capsule:nth-child(3n+1){background:linear-gradient(135deg,#fff,#e9b8a0 45%,#a72528)}
-.base{height:185px;margin-top:-3px;border:7px solid #d99c3c;border-radius:10px 10px 30px 30px;background:linear-gradient(90deg,#741018,#d13a20 30%,#8e1119 75%,#4a080d);box-shadow:inset 0 0 20px #ffcf6b55,0 12px 20px #19000088}
+.base{
+ height:185px;margin-top:-3px;border:7px solid #d99c3c;
+ border-radius:10px 10px 30px 30px;
+ background:linear-gradient(90deg,#741018,#d13a20 30%,#8e1119 75%,#4a080d);
+ box-shadow:inset 0 0 20px #ffcf6b55,0 12px 20px #19000088
+}
 .logo{font-size:21px;color:#ffdf83;padding:13px 0 4px}
-.knob{width:65px;height:65px;border-radius:50%;margin:7px auto;border:7px solid #ffdb70;background:linear-gradient(135deg,#ffe9a1,#a75b14,#f5c34d);display:grid;place-items:center;color:#6d180d;font-size:30px}
+.knob{
+ width:65px;height:65px;border-radius:50%;margin:7px auto;
+ border:7px solid #ffdb70;
+ background:linear-gradient(135deg,#ffe9a1,#a75b14,#f5c34d);
+ display:grid;place-items:center;color:#6d180d;font-size:30px
+}
 .exit{width:110px;height:39px;margin:7px auto;border:5px solid #d69a39;border-radius:8px;background:#260607}
 #message{margin:18px 12px;color:#ffdf8a;font-size:16px;min-height:25px;line-height:1.7}
-button{border:2px solid #fff0b8;border-radius:30px;padding:14px 28px;color:#65120e;background:linear-gradient(#ffe7a0,#d99a32);font-size:17px;font-weight:bold;box-shadow:0 4px 12px #17000088;cursor:pointer}
+button{
+ border:2px solid #fff0b8;border-radius:30px;padding:14px 28px;
+ color:#65120e;background:linear-gradient(#ffe7a0,#d99a32);
+ font-size:16px;font-weight:bold;box-shadow:0 4px 12px #17000088;
+ cursor:pointer;margin:6px
+}
 button:disabled{opacity:.55;cursor:not-allowed}
+.share-buttons{display:flex;flex-direction:column;align-items:center;padding:12px 0 25px}
+.share-buttons button{width:min(310px,90%);margin:7px auto}
+.line-button{background:linear-gradient(#f5d98e,#c38a2d)}
+.download-button{background:linear-gradient(#fff0c1,#d5a34c)}
 .shaking{animation:shake .15s infinite}
-@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(3deg)}50%{transform:rotate(0)}75%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@keyframes shake{
+ 0%{transform:rotate(0)}25%{transform:rotate(3deg)}
+ 50%{transform:rotate(0)}75%{transform:rotate(-3deg)}
+ 100%{transform:rotate(0)}
+}
 .stage{height:125px;position:relative;margin:0 auto;width:100%;max-width:380px}
-.rolling-capsule{display:none;position:absolute;left:50%;top:5px;width:68px;height:68px;border-radius:50%;transform:translateX(-50%);border:3px solid #ffe7a0;background:linear-gradient(135deg,#fff3ad 0 45%,#a51d22 46% 100%);box-shadow:0 0 22px #ffd66c}
+.rolling-capsule{
+ display:none;position:absolute;left:50%;top:5px;width:68px;height:68px;
+ border-radius:50%;transform:translateX(-50%);
+ border:3px solid #ffe7a0;
+ background:linear-gradient(135deg,#fff3ad 0 45%,#a51d22 46% 100%);
+ box-shadow:0 0 22px #ffd66c
+}
 .rolling-capsule.show{display:block;animation:rollOut 1.5s ease-in-out forwards}
-@keyframes rollOut{0%{top:-30px;left:50%;transform:translateX(-50%) rotate(0) scale(.5)}55%{top:42px;left:50%;transform:translateX(-50%) rotate(500deg) scale(1.1)}75%{top:25px;left:50%;transform:translateX(-50%) rotate(700deg) scale(1)}100%{top:48px;left:50%;transform:translateX(-50%) rotate(900deg) scale(1)}}
+@keyframes rollOut{
+ 0%{top:-30px;left:50%;transform:translateX(-50%) rotate(0) scale(.5)}
+ 55%{top:42px;left:50%;transform:translateX(-50%) rotate(500deg) scale(1.1)}
+ 75%{top:25px;left:50%;transform:translateX(-50%) rotate(700deg) scale(1)}
+ 100%{top:48px;left:50%;transform:translateX(-50%) rotate(900deg) scale(1)}
+}
 .rolling-capsule.open{animation:splitOpen .9s ease forwards}
 @keyframes splitOpen{to{transform:translateX(-50%) rotate(1080deg) scale(1.35);opacity:.15}}
-.glow{display:none;position:absolute;inset:0;background:radial-gradient(circle,#fff7bd99,transparent 65%);animation:glowPulse 1s ease-in-out infinite alternate;pointer-events:none}
+.glow{
+ display:none;position:absolute;inset:0;
+ background:radial-gradient(circle,#fff7bd99,transparent 65%);
+ animation:glowPulse 1s ease-in-out infinite alternate;pointer-events:none
+}
 .glow.show{display:block}
 @keyframes glowPulse{to{opacity:.25;transform:scale(1.2)}}
 .paper-wrap{width:min(390px,94%);margin:0 auto;perspective:700px}
-.paper{display:none;overflow:hidden;margin:0 auto;width:100%;max-height:0;border:2px solid #d6a64f;border-radius:8px;background:linear-gradient(110deg,#fff2cf,#fff9e8,#ead09b);box-shadow:0 8px 25px #18000088}
+.paper{
+ display:none;overflow:hidden;margin:0 auto;width:100%;max-height:0;
+ border:2px solid #d6a64f;border-radius:8px;
+ background:linear-gradient(110deg,#fff2cf,#fff9e8,#ead09b);
+ box-shadow:0 8px 25px #18000088
+}
 .paper.show{display:block;animation:paperOpen 1.6s ease forwards}
-@keyframes paperOpen{0%{max-height:0;transform:rotateX(75deg) scaleY(.05);opacity:0}45%{max-height:260px;transform:rotateX(20deg) scaleY(.6);opacity:1}100%{max-height:3000px;transform:rotateX(0) scaleY(1);opacity:1}}
+@keyframes paperOpen{
+ 0%{max-height:0;transform:rotateX(75deg) scaleY(.05);opacity:0}
+ 45%{max-height:260px;transform:rotateX(20deg) scaleY(.6);opacity:1}
+ 100%{max-height:3000px;transform:rotateX(0) scaleY(1);opacity:1}
+}
 .paper-inner{padding:12px}
 .paper-number{color:#a36b20;font-size:15px;margin:8px}
-#fortuneImage{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:4px;cursor:zoom-in;background:#fff}
+#fortuneImage{
+ display:block;width:100%;height:auto;max-height:none;
+ object-fit:contain;border-radius:4px;cursor:zoom-in;background:#fff
+}
 .image-hint{color:#8d5b21;font-size:13px;margin:10px 0 4px}
-#result{display:none;padding-bottom:40px}
+#result{display:none;padding-bottom:20px}
 #result.show{display:block}
 .status{color:#ffdf8a;font-size:14px;line-height:1.8;margin:12px auto;width:min(390px,92%)}
 .hidden{display:none!important}
 </style>
 </head>
+
 <body>
 <header>
-<h1>地藏禪寺</h1>
-<div class="subtitle">虔心祈福・廣結善緣</div>
-<h2>線上祈福扭蛋機</h2>
-<div class="subtitle">誠心祈願，抽取今日祝福</div>
+ <h1>地藏禪寺</h1>
+ <div class="subtitle">虔心祈福・廣結善緣</div>
+ <h2>線上祈福扭蛋機</h2>
+ <div class="subtitle">誠心祈願，抽取今日祝福</div>
 </header>
 
 <div class="panel" id="profilePanel">
-<h3>祈福者資料</h3>
-<label for="personName">抽籤者姓名</label>
-<input id="personName" type="text" maxlength="30" placeholder="請輸入姓名">
-<label for="region">地區</label>
-<select id="region" onchange="changeRegion()">
-<option value="">請選擇地區</option>
-<option value="台灣">台灣</option>
-<option value="港澳">港澳</option>
-<option value="星馬">星馬</option>
-<option value="其他海外地區">其他海外地區</option>
-</select>
-<div id="taiwanCityBox" class="hidden">
-<label for="taiwanCity">縣市</label>
-<select id="taiwanCity">
-<option value="">請選擇縣市</option>
-<option>基隆市</option><option>台北市</option><option>新北市</option><option>桃園市</option>
-<option>新竹市</option><option>新竹縣</option><option>苗栗縣</option><option>台中市</option>
-<option>彰化縣</option><option>南投縣</option><option>雲林縣</option><option>嘉義市</option>
-<option>嘉義縣</option><option>台南市</option><option>高雄市</option><option>屏東縣</option>
-<option>宜蘭縣</option><option>花蓮縣</option><option>台東縣</option><option>澎湖縣</option>
-<option>金門縣</option><option>連江縣</option>
-</select>
-</div>
-<label for="birthMonth">出生月份</label>
-<select id="birthMonth">
-<option value="">請選擇出生月份</option>
-<option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
-<option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
-<option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
-<option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
-</select>
-<div class="hint">資料僅供本次祈福抽籤紀錄使用。<br>每位 LINE 使用者，每場祈福活動最多可抽籤兩次。</div>
+ <h3>祈福者資料</h3>
+ <label for="personName">抽籤者姓名</label>
+ <input id="personName" type="text" maxlength="30" placeholder="請輸入姓名">
+
+ <label for="region">地區</label>
+ <select id="region" onchange="changeRegion()">
+  <option value="">請選擇地區</option>
+  <option value="台灣">台灣</option>
+  <option value="港澳">港澳</option>
+  <option value="星馬">星馬</option>
+  <option value="其他海外地區">其他海外地區</option>
+ </select>
+
+ <div id="taiwanCityBox" class="hidden">
+  <label for="taiwanCity">縣市</label>
+  <select id="taiwanCity">
+   <option value="">請選擇縣市</option>
+   <option>基隆市</option><option>台北市</option><option>新北市</option>
+   <option>桃園市</option><option>新竹市</option><option>新竹縣</option>
+   <option>苗栗縣</option><option>台中市</option><option>彰化縣</option>
+   <option>南投縣</option><option>雲林縣</option><option>嘉義市</option>
+   <option>嘉義縣</option><option>台南市</option><option>高雄市</option>
+   <option>屏東縣</option><option>宜蘭縣</option><option>花蓮縣</option>
+   <option>台東縣</option><option>澎湖縣</option><option>金門縣</option>
+   <option>連江縣</option>
+  </select>
+ </div>
+
+ <label for="birthMonth">出生月份</label>
+ <select id="birthMonth">
+  <option value="">請選擇出生月份</option>
+  <option value="1">1 月</option><option value="2">2 月</option>
+  <option value="3">3 月</option><option value="4">4 月</option>
+  <option value="5">5 月</option><option value="6">6 月</option>
+  <option value="7">7 月</option><option value="8">8 月</option>
+  <option value="9">9 月</option><option value="10">10 月</option>
+  <option value="11">11 月</option><option value="12">12 月</option>
+ </select>
+ <div class="hint">
+  資料僅供本次祈福抽籤紀錄使用。<br>
+  每位 LINE 使用者，每場祈福活動最多可抽籤兩次。
+ </div>
 </div>
 
 <div class="status" id="statusText">正在連接 LINE，請稍候……</div>
+
 <div class="machine">
  <div class="machine-top"></div>
  <div class="globe" id="globe">
   <div class="capsules" id="capsules">
-   <div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div>
-   <div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div>
+   <div class="capsule"></div><div class="capsule"></div>
+   <div class="capsule"></div><div class="capsule"></div>
+   <div class="capsule"></div><div class="capsule"></div>
+   <div class="capsule"></div><div class="capsule"></div>
+   <div class="capsule"></div><div class="capsule"></div>
   </div>
   <div class="glow" id="glow"></div>
  </div>
@@ -116,7 +213,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div class="exit"></div>
  </div>
 </div>
-<div class="stage"><div class="rolling-capsule" id="rollingCapsule"></div></div>
+
+<div class="stage">
+ <div class="rolling-capsule" id="rollingCapsule"></div>
+</div>
+
 <div id="message">請誠心祈願，按下按鈕抽取祝福</div>
 <button id="drawButton" onclick="drawFortune()" disabled>正在連接系統……</button>
 
@@ -132,206 +233,343 @@ button:disabled{opacity:.55;cursor:not-allowed}
    </div>
   </div>
  </div>
+
+ <div class="share-buttons">
+  <button class="line-button" id="shareLineButton" onclick="shareToLine()">
+   分享籤詩到 LINE
+  </button>
+  <button class="download-button" id="downloadButton" onclick="downloadFortune()">
+   下載籤詩圖片
+  </button>
+  <div class="hint">願將今日所得祝福分享親友，廣結善緣。</div>
+ </div>
 </div>
 
 <script>
 const LIFF_ID = "2013078365-Onjp7K2S";
 const API_URL = "https://script.google.com/macros/s/AKfycbzSa30U8oqv5C1rXZ6g6jDtsttuJxO05DuPRrIo-FG4pBUERoPI9GqjWysitu36muNeNg/exec";
 const EVENT_CODE = "2027_NEWYEAR";
+
 let idToken = "";
 let isDrawing = false;
 let remainingDraws = 0;
+let currentImageUrl = "";
+let currentImageName = "";
+
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-function changeRegion() {
-  const region = document.getElementById("region").value;
-  document.getElementById("taiwanCityBox").classList.toggle("hidden", region !== "台灣");
+function changeRegion(){
+ const region = document.getElementById("region").value;
+ document.getElementById("taiwanCityBox").classList.toggle("hidden",region !== "台灣");
 }
 
-function apiRequest(params) {
-  return new Promise((resolve, reject) => {
-    const callbackName = "fortuneCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-    const script = document.createElement("script");
-    const query = new URLSearchParams({...params, callback: callbackName});
-    let finished = false;
-    const cleanup = () => {
-      if (finished) return;
-      finished = true;
-      clearTimeout(timer);
-      script.remove();
-      delete window[callbackName];
-    };
-    window[callbackName] = data => {
-      cleanup();
-      try {
-        if (typeof data === "string") data = JSON.parse(data);
-        resolve(data);
-      } catch (error) {
-        reject(new Error("伺服器回傳資料無法讀取"));
-      }
-    };
-    script.onerror = () => {
-      cleanup();
-      reject(new Error("連線失敗，請重新整理後再試"));
-    };
-    const timer = setTimeout(() => {
-      cleanup();
-      reject(new Error("連線逾時，請稍後再試"));
-    }, 30000);
-    script.src = API_URL + "?" + query.toString();
-    document.body.appendChild(script);
+function apiRequest(params){
+ return new Promise((resolve,reject)=>{
+  const callbackName = "fortuneCallback_" + Date.now() + "_" + Math.floor(Math.random()*100000);
+  const script = document.createElement("script");
+  const query = new URLSearchParams({...params,callback:callbackName});
+  let finished = false;
+
+  const cleanup = ()=>{
+   if(finished)return;
+   finished = true;
+   clearTimeout(timer);
+   script.remove();
+   delete window[callbackName];
+  };
+
+  window[callbackName] = data=>{
+   cleanup();
+   try{
+    if(typeof data === "string")data = JSON.parse(data);
+    resolve(data);
+   }catch(error){
+    reject(new Error("伺服器回傳資料無法讀取"));
+   }
+  };
+
+  script.onerror = ()=>{
+   cleanup();
+   reject(new Error("連線失敗，請重新整理後再試"));
+  };
+
+  const timer = setTimeout(()=>{
+   cleanup();
+   reject(new Error("連線逾時，請稍後再試"));
+  },30000);
+
+  script.src = API_URL + "?" + query.toString();
+  document.body.appendChild(script);
+ });
+}
+
+async function initialize(){
+ const status = document.getElementById("statusText");
+ const button = document.getElementById("drawButton");
+
+ try{
+  await liff.init({liffId:LIFF_ID});
+
+  if(!liff.isLoggedIn()){
+   status.textContent = "請先登入 LINE……";
+   liff.login();
+   return;
+  }
+
+  idToken = liff.getIDToken();
+  if(!idToken)throw new Error("無法取得 LINE 身分驗證資料，請確認 LIFF 的 openid 權限。");
+
+  const data = await apiRequest({
+   action:"status",
+   idToken:idToken,
+   eventCode:EVENT_CODE
   });
-}
 
-async function initialize() {
-  const status = document.getElementById("statusText");
-  const button = document.getElementById("drawButton");
-  try {
-    await liff.init({liffId: LIFF_ID});
-    if (!liff.isLoggedIn()) {
-      status.textContent = "請先登入 LINE……";
-      liff.login();
-      return;
-    }
-    idToken = liff.getIDToken();
-    if (!idToken) throw new Error("無法取得 LINE 身分驗證資料，請確認 LIFF 的 openid 權限。");
+  if(!data.ok)throw new Error(data.message || "LINE 身分驗證失敗");
+  updateStatus(data);
 
-    const data = await apiRequest({action:"status", idToken:idToken, eventCode:EVENT_CODE});
-    if (!data.ok) throw new Error(data.message || "LINE 身分驗證失敗");
-    updateStatus(data);
-
-    if (remainingDraws <= 0) {
-      button.disabled = true;
-      button.textContent = "本次活動抽籤次數已用完";
-      document.getElementById("message").textContent = "感謝您的參與，期待下次祈福活動再相見。";
-    } else {
-      button.disabled = false;
-      button.textContent = "開始祈福抽籤";
-      document.getElementById("message").textContent = "請誠心祈願，按下按鈕抽取祝福";
-    }
-  } catch (error) {
-    status.textContent = "系統連線尚未完成：" + error.message;
-    button.disabled = true;
-    button.textContent = "系統連線失敗";
+  if(remainingDraws <= 0){
+   button.disabled = true;
+   button.textContent = "本次活動抽籤次數已用完";
+   document.getElementById("message").textContent = "感謝您的參與，期待下次祈福活動再相見。";
+  }else{
+   button.disabled = false;
+   button.textContent = "開始祈福抽籤";
+   document.getElementById("message").textContent = "請誠心祈願，按下按鈕抽取祝福";
   }
-}
-
-function updateStatus(data) {
-  remainingDraws = Number(data.remaining);
-  document.getElementById("statusText").textContent =
-    (data.eventName || "祈福活動") +
-    "｜已抽 " + Number(data.used) + " 次｜剩餘 " + remainingDraws + " 次";
-}
-
-async function drawFortune() {
-  if (isDrawing) return;
-
-  const name = document.getElementById("personName").value.trim();
-  const region = document.getElementById("region").value;
-  const city = document.getElementById("taiwanCity").value;
-  const birthMonth = document.getElementById("birthMonth").value;
-
-  if (!idToken) { alert("LINE 尚未完成連線，請重新整理頁面。"); return; }
-  if (!name) { alert("請輸入抽籤者姓名。"); return; }
-  if (!region) { alert("請選擇地區。"); return; }
-  if (region === "台灣" && !city) { alert("請選擇台灣縣市。"); return; }
-  if (!birthMonth) { alert("請選擇出生月份。"); return; }
-  if (remainingDraws <= 0) { alert("本次祈福活動的抽籤次數已用完。"); return; }
-
-  isDrawing = true;
-  const button = document.getElementById("drawButton");
-  const globe = document.getElementById("globe");
-  const capsules = document.getElementById("capsules");
-  const capsule = document.getElementById("rollingCapsule");
-  const paper = document.getElementById("paper");
-  const result = document.getElementById("result");
-  const message = document.getElementById("message");
-  const glow = document.getElementById("glow");
-
+ }catch(error){
+  status.textContent = "系統連線尚未完成：" + error.message;
   button.disabled = true;
-  button.textContent = "祈福抽籤進行中……";
-  result.classList.remove("show");
-  paper.classList.remove("show");
-  capsule.className = "rolling-capsule";
-  capsule.style.display = "none";
+  button.textContent = "系統連線失敗";
+ }
+}
+
+function updateStatus(data){
+ remainingDraws = Number(data.remaining);
+ document.getElementById("statusText").textContent =
+  (data.eventName || "祈福活動") +
+  "｜已抽 " + Number(data.used) + " 次｜剩餘 " + remainingDraws + " 次";
+}
+
+async function drawFortune(){
+ if(isDrawing)return;
+
+ const name = document.getElementById("personName").value.trim();
+ const region = document.getElementById("region").value;
+ const city = document.getElementById("taiwanCity").value;
+ const birthMonth = document.getElementById("birthMonth").value;
+
+ if(!idToken){alert("LINE 尚未完成連線，請重新整理頁面。");return;}
+ if(!name){alert("請輸入抽籤者姓名。");return;}
+ if(!region){alert("請選擇地區。");return;}
+ if(region === "台灣" && !city){alert("請選擇台灣縣市。");return;}
+ if(!birthMonth){alert("請選擇出生月份。");return;}
+ if(remainingDraws <= 0){alert("本次祈福活動的抽籤次數已用完。");return;}
+
+ isDrawing = true;
+
+ const button = document.getElementById("drawButton");
+ const globe = document.getElementById("globe");
+ const capsules = document.getElementById("capsules");
+ const capsule = document.getElementById("rollingCapsule");
+ const paper = document.getElementById("paper");
+ const result = document.getElementById("result");
+ const message = document.getElementById("message");
+ const glow = document.getElementById("glow");
+
+ button.disabled = true;
+ button.textContent = "祈福抽籤進行中……";
+ result.classList.remove("show");
+ paper.classList.remove("show");
+ capsule.className = "rolling-capsule";
+ capsule.style.display = "none";
+ glow.classList.remove("show");
+ document.getElementById("fortuneImage").removeAttribute("src");
+
+ currentImageUrl = "";
+ currentImageName = "";
+
+ message.textContent = "扭蛋機啟動中，請虔心祈願……";
+ globe.classList.add("shaking");
+ glow.classList.add("show");
+ capsules.style.transform = "rotate(12deg) scale(1.08)";
+
+ try{
+  await wait(1800);
+  message.textContent = "正在為您抽取祈福籤詩……";
+
+  const data = await apiRequest({
+   action:"draw",
+   idToken:idToken,
+   eventCode:EVENT_CODE,
+   name:name,
+   region:region,
+   detail:region === "台灣" ? city : region,
+   birthMonth:birthMonth
+  });
+
+  if(!data.ok)throw new Error(data.message || "抽籤失敗");
+  if(!data.imageUrl)throw new Error("抽籤成功，但沒有取得圖片網址。");
+
+  updateStatus(data);
+  currentImageUrl = data.imageUrl;
+  currentImageName = data.imageName || "地藏禪寺祈福籤詩.jpg";
+
+  globe.classList.remove("shaking");
+  capsules.style.transform = "translateY(90px) scale(.8)";
+  message.textContent = "一顆祈福扭蛋滾出來了！";
+  capsule.style.display = "block";
+  capsule.classList.add("show");
+
+  await wait(1600);
+  message.textContent = "扭蛋正在打開，籤詩即將現身……";
+  capsule.classList.add("open");
+
+  await wait(900);
+
+  const image = document.getElementById("fortuneImage");
+  const imageLink = document.getElementById("imageLink");
+
+  image.onload = ()=>{};
+  image.onerror = ()=>{
+   message.textContent = "抽籤已完成，但圖片載入失敗，請稍後重新整理查看。";
+  };
+
+  image.src = currentImageUrl;
+  imageLink.href = currentImageUrl;
+
+  document.getElementById("fortuneNumber").textContent =
+   "抽出圖片：" + currentImageName;
+
+  message.textContent = "籤紙正在慢慢展開……";
+  paper.classList.add("show");
+
+  await wait(1700);
+  result.classList.add("show");
+  message.textContent = "願您福慧增長，平安吉祥！";
   glow.classList.remove("show");
-  document.getElementById("fortuneImage").removeAttribute("src");
 
-  message.textContent = "扭蛋機啟動中，請虔心祈願……";
-  globe.classList.add("shaking");
-  glow.classList.add("show");
-  capsules.style.transform = "rotate(12deg) scale(1.08)";
-
-  try {
-    await wait(1800);
-    message.textContent = "正在為您抽取祈福籤詩……";
-
-    const data = await apiRequest({
-      action:"draw",
-      idToken:idToken,
-      eventCode:EVENT_CODE,
-      name:name,
-      region:region,
-      detail:region === "台灣" ? city : region,
-      birthMonth:birthMonth
-    });
-
-    if (!data.ok) throw new Error(data.message || "抽籤失敗");
-    if (!data.imageUrl) throw new Error("抽籤成功，但沒有取得圖片網址。");
-    updateStatus(data);
-
-    globe.classList.remove("shaking");
-    capsules.style.transform = "translateY(90px) scale(.8)";
-    message.textContent = "一顆祈福扭蛋滾出來了！";
-    capsule.style.display = "block";
-    capsule.classList.add("show");
-
-    await wait(1600);
-    message.textContent = "扭蛋正在打開，籤詩即將現身……";
-    capsule.classList.add("open");
-
-    await wait(900);
-    const image = document.getElementById("fortuneImage");
-    const imageLink = document.getElementById("imageLink");
-    image.onload = () => {};
-    image.onerror = () => {
-      message.textContent = "抽籤已完成，但圖片載入失敗，請稍後重新整理查看。";
-    };
-    image.src = data.imageUrl;
-    imageLink.href = data.imageUrl;
-    document.getElementById("fortuneNumber").textContent = "抽出圖片：" + (data.imageName || "祈福籤詩");
-    message.textContent = "籤紙正在慢慢展開……";
-    paper.classList.add("show");
-
-    await wait(1700);
-    result.classList.add("show");
-    message.textContent = "願您福慧增長，平安吉祥！";
-    glow.classList.remove("show");
-
-    if (remainingDraws > 0) {
-      button.disabled = false;
-      button.textContent = "再抽一次";
-    } else {
-      button.disabled = true;
-      button.textContent = "本次活動抽籤次數已用完";
-    }
-    result.scrollIntoView({behavior:"smooth", block:"center"});
-  } catch (error) {
-    globe.classList.remove("shaking");
-    glow.classList.remove("show");
-    message.textContent = error.message;
-    alert(error.message);
-
-    try {
-      const statusData = await apiRequest({action:"status", idToken:idToken, eventCode:EVENT_CODE});
-      if (statusData.ok) updateStatus(statusData);
-    } catch (e) {}
-
-    button.disabled = remainingDraws <= 0;
-    button.textContent = remainingDraws > 0 ? "再試一次" : "本次活動抽籤次數已用完";
-  } finally {
-    isDrawing = false;
+  if(remainingDraws > 0){
+   button.disabled = false;
+   button.textContent = "再抽一次";
+  }else{
+   button.disabled = true;
+   button.textContent = "本次活動抽籤次數已用完";
   }
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+
+ }catch(error){
+  globe.classList.remove("shaking");
+  glow.classList.remove("show");
+  message.textContent = error.message;
+  alert(error.message);
+
+  try{
+   const statusData = await apiRequest({
+    action:"status",
+    idToken:idToken,
+    eventCode:EVENT_CODE
+   });
+   if(statusData.ok)updateStatus(statusData);
+  }catch(e){}
+
+  button.disabled = remainingDraws <= 0;
+  button.textContent = remainingDraws > 0 ? "再試一次" : "本次活動抽籤次數已用完";
+
+ }finally{
+  isDrawing = false;
+ }
+}
+
+/* 分享到 LINE：分享原始籤詩圖片及祈福文字 */
+async function shareToLine(){
+ if(!currentImageUrl){
+  alert("目前沒有可分享的籤詩圖片。");
+  return;
+ }
+
+ const button = document.getElementById("shareLineButton");
+ button.disabled = true;
+ button.textContent = "正在準備分享……";
+
+ try{
+  if(!liff.isInClient()){
+   alert("請從 LINE 官方帳號內開啟扭蛋機，再使用 LINE 分享功能。");
+   return;
+  }
+
+  if(!liff.isApiAvailable("shareTargetPicker")){
+   throw new Error("目前 LINE 版本不支援分享功能，請更新 LINE 後再試。");
+  }
+
+  const messages = [
+   {
+    type:"text",
+    text:"我在地藏禪寺線上祈福扭蛋機抽到了祝福籤詩！\n願您福慧增長、平安吉祥！\n\n地藏禪寺｜線上祈福扭蛋機\nhttps://qiuyf815.github.io/jizang-fortune-gashapon/"
+   },
+   {
+    type:"image",
+    originalContentUrl:currentImageUrl,
+    previewImageUrl:currentImageUrl
+   }
+  ];
+
+  const result = await liff.shareTargetPicker(messages);
+
+  if(result){
+   document.getElementById("message").textContent = "分享完成，願您與親友廣結善緣！";
+  }else{
+   document.getElementById("message").textContent = "已取消分享。";
+  }
+
+ }catch(error){
+  alert("LINE 分享未能完成：" + error.message);
+ }finally{
+  button.disabled = false;
+  button.textContent = "分享籤詩到 LINE";
+ }
+}
+
+/* 下載原始 JPG，不重新繪製圖片 */
+async function downloadFortune(){
+ if(!currentImageUrl){
+  alert("目前沒有可下載的籤詩圖片。");
+  return;
+ }
+
+ const button = document.getElementById("downloadButton");
+ button.disabled = true;
+ button.textContent = "圖片下載準備中……";
+
+ try{
+  const response = await fetch(currentImageUrl);
+  if(!response.ok)throw new Error("圖片讀取失敗");
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = objectUrl;
+  link.download = currentImageName.toLowerCase().endsWith(".jpg") ||
+                  currentImageName.toLowerCase().endsWith(".jpeg")
+                  ? currentImageName
+                  : currentImageName + ".jpg";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),3000);
+  document.getElementById("message").textContent = "籤詩圖片已開始下載，願您平安吉祥！";
+
+ }catch(error){
+  alert("瀏覽器無法直接下載圖片，將為您開啟原始籤詩圖片，您可以長按圖片保存。");
+  window.open(currentImageUrl,"_blank");
+ }finally{
+  button.disabled = false;
+  button.textContent = "下載籤詩圖片";
+ }
 }
 
 initialize();
