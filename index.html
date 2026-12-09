@@ -239,7 +239,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
    分享籤詩到 LINE
   </button>
   <button class="download-button" id="downloadButton" onclick="downloadFortune()">
-   下載籤詩圖片
+   開啟籤詩圖片保存
   </button>
   <div class="hint">願將今日所得祝福分享親友，廣結善緣。</div>
  </div>
@@ -409,7 +409,7 @@ async function drawFortune(){
   });
 
   if(!data.ok)throw new Error(data.message || "抽籤失敗");
-  if(!data.imageUrl)throw new Error("抽籤成功，但沒有取得圖片網址。");
+  if(!data.imageUrl)throw new Error("抽籤成功，但沒有取得圖片網址。請先不要再次抽籤，重新整理查看紀錄。");
 
   updateStatus(data);
   currentImageUrl = data.imageUrl;
@@ -430,9 +430,8 @@ async function drawFortune(){
   const image = document.getElementById("fortuneImage");
   const imageLink = document.getElementById("imageLink");
 
-  image.onload = ()=>{};
   image.onerror = ()=>{
-   message.textContent = "抽籤已完成，但圖片載入失敗，請稍後重新整理查看。";
+   message.textContent = "抽籤已完成，但圖片載入失敗。請勿再次抽籤，可稍後點擊圖片連結查看。";
   };
 
   image.src = currentImageUrl;
@@ -500,7 +499,7 @@ async function shareToLine(){
   }
 
   if(!liff.isApiAvailable("shareTargetPicker")){
-   throw new Error("目前 LINE 版本不支援分享功能，請更新 LINE 後再試。");
+   throw new Error("分享功能目前無法使用，請確認 LINE 分享設定已啟用。");
   }
 
   const messages = [
@@ -531,45 +530,27 @@ async function shareToLine(){
  }
 }
 
-/* 下載原始 JPG，不重新繪製圖片 */
-async function downloadFortune(){
+/* 開啟原始 JPG：讓使用者長按圖片保存 */
+function downloadFortune(){
  if(!currentImageUrl){
-  alert("目前沒有可下載的籤詩圖片。");
+  alert("目前沒有可保存的籤詩圖片。");
   return;
  }
 
  const button = document.getElementById("downloadButton");
- button.disabled = true;
- button.textContent = "圖片下載準備中……";
 
- try{
-  const response = await fetch(currentImageUrl);
-  if(!response.ok)throw new Error("圖片讀取失敗");
+ // 在使用者點擊當下直接開啟，避免非同步下載被手機阻擋
+ const link = document.createElement("a");
+ link.href = currentImageUrl;
+ link.target = "_blank";
+ link.rel = "noopener noreferrer";
 
-  const blob = await response.blob();
-  const objectUrl = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
 
-  link.href = objectUrl;
-  link.download = currentImageName.toLowerCase().endsWith(".jpg") ||
-                  currentImageName.toLowerCase().endsWith(".jpeg")
-                  ? currentImageName
-                  : currentImageName + ".jpg";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),3000);
-  document.getElementById("message").textContent = "籤詩圖片已開始下載，願您平安吉祥！";
-
- }catch(error){
-  alert("瀏覽器無法直接下載圖片，將為您開啟原始籤詩圖片，您可以長按圖片保存。");
-  window.open(currentImageUrl,"_blank");
- }finally{
-  button.disabled = false;
-  button.textContent = "下載籤詩圖片";
- }
+ document.getElementById("message").textContent =
+  "已開啟原始籤詩圖片，請長按圖片選擇儲存。";
 }
 
 initialize();
