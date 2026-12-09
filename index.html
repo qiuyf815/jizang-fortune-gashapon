@@ -127,7 +127,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  100%{max-height:3000px;transform:rotateX(0) scaleY(1);opacity:1}
 }
 .paper-inner{padding:12px}
-.paper-number{color:#a36b20;font-size:15px;margin:8px}
+.paper-number{display:none}
 #fortuneImage{
  display:block;width:100%;height:auto;max-height:none;
  object-fit:contain;border-radius:4px;cursor:zoom-in;background:#fff
@@ -225,7 +225,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  <div class="paper-wrap">
   <div class="paper" id="paper">
    <div class="paper-inner">
-    <div class="paper-number" id="fortuneNumber">本次祈福抽出的原始籤詩</div>
+    <div class="paper-number" id="fortuneNumber"></div>
     <a id="imageLink" href="#" target="_blank" rel="noopener">
      <img id="fortuneImage" alt="抽出的原始籤詩圖片">
     </a>
@@ -238,9 +238,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <button class="line-button" id="shareLineButton" onclick="shareToLine()">
    分享籤詩到 LINE
   </button>
-  <button class="download-button" id="downloadButton" onclick="downloadFortune()">
+
+  <a id="saveFortuneLink"
+     class="download-button"
+     href="#"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="display:block;width:min(310px,90%);margin:7px auto;
+     border:2px solid #fff0b8;border-radius:30px;padding:14px 28px;
+     color:#65120e;text-decoration:none;font-size:16px;
+     font-weight:bold;background:linear-gradient(#fff0c1,#d5a34c);
+     box-shadow:0 4px 12px #17000088;">
    開啟籤詩圖片保存
-  </button>
+  </a>
+
   <div class="hint">願將今日所得祝福分享親友，廣結善緣。</div>
  </div>
 </div>
@@ -389,6 +400,9 @@ async function drawFortune(){
  currentImageUrl = "";
  currentImageName = "";
 
+ document.getElementById("imageLink").href = "#";
+ document.getElementById("saveFortuneLink").href = "#";
+
  message.textContent = "扭蛋機啟動中，請虔心祈願……";
  globe.classList.add("shaking");
  glow.classList.add("show");
@@ -429,6 +443,7 @@ async function drawFortune(){
 
   const image = document.getElementById("fortuneImage");
   const imageLink = document.getElementById("imageLink");
+  const saveLink = document.getElementById("saveFortuneLink");
 
   image.onerror = ()=>{
    message.textContent = "抽籤已完成，但圖片載入失敗。請勿再次抽籤，可稍後點擊圖片連結查看。";
@@ -436,9 +451,10 @@ async function drawFortune(){
 
   image.src = currentImageUrl;
   imageLink.href = currentImageUrl;
+  saveLink.href = currentImageUrl;
 
-  document.getElementById("fortuneNumber").textContent =
-   "抽出圖片：" + currentImageName;
+  // 不顯示原始圖片檔名
+  document.getElementById("fortuneNumber").textContent = "";
 
   message.textContent = "籤紙正在慢慢展開……";
   paper.classList.add("show");
@@ -528,29 +544,6 @@ async function shareToLine(){
   button.disabled = false;
   button.textContent = "分享籤詩到 LINE";
  }
-}
-
-/* 開啟原始 JPG：讓使用者長按圖片保存 */
-function downloadFortune(){
- if(!currentImageUrl){
-  alert("目前沒有可保存的籤詩圖片。");
-  return;
- }
-
- const button = document.getElementById("downloadButton");
-
- // 在使用者點擊當下直接開啟，避免非同步下載被手機阻擋
- const link = document.createElement("a");
- link.href = currentImageUrl;
- link.target = "_blank";
- link.rel = "noopener noreferrer";
-
- document.body.appendChild(link);
- link.click();
- link.remove();
-
- document.getElementById("message").textContent =
-  "已開啟原始籤詩圖片，請長按圖片選擇儲存。";
 }
 
 initialize();
